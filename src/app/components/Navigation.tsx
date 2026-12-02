@@ -75,7 +75,17 @@ export const Navigation = () => {
           transition: 'all 0.4s ease',
         }}
       >
-        {/* Header background with upward arc */}
+        {/* Header background with upward arc.
+            The box is 124px, but the painted arc only reaches ~98px.
+            Clip to that arc so the empty strip (and its backdrop blur)
+            does not cover the partner logos that begin at 120px. */}
+        <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+          <defs>
+            <clipPath id="main-header-arc" clipPathUnits="objectBoundingBox">
+              <path d="M0,0 L0,0.790323 Q0.5,0.580645 1,0.790323 L1,0 Z" />
+            </clipPath>
+          </defs>
+        </svg>
         <div style={{
           position: 'absolute',
           top: 0,
@@ -86,6 +96,8 @@ export const Navigation = () => {
           WebkitBackdropFilter: 'blur(16px)',
           boxShadow: scrolled ? '0 4px 30px rgba(42,67,50,0.08)' : 'none',
           zIndex: 0,
+          clipPath: 'url(#main-header-arc)',
+          pointerEvents: 'none',
         }}>
           <svg
             style={{
